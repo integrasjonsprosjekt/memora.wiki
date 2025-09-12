@@ -1,0 +1,36 @@
+@startuml memora
+left to right direction
+
+actor "New user" as nu
+actor "Existing user" as eu
+
+rectangle Memora {
+    usecase "Register" as UC1
+    usecase "Login" as UC2
+    usecase "Create cards" as UC3
+    usecase "View cards" as UC4
+    usecase "Share cards" as UC5
+}
+
+
+
+/'this feels a bit wrong'/ 
+UC3 ..> UC2 : include
+UC4 ..> UC2 : include
+UC5 ..> UC2 : include
+UC5 .> UC4 : include
+
+nu -- UC1
+eu -- UC2
+eu -- UC3
+eu -- UC4
+eu -- UC5
+
+@enduml
+/'
+How do we show that login is a prerequisite for everything?
+
+Is creating cards a prerequisite to be able to view cards?
+'/
+
+
