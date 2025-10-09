@@ -3,34 +3,43 @@ left to right direction
 
 actor "New user" as nu
 actor "Existing user" as eu
+actor "Threat" as ta
 
 rectangle Memora {
     usecase "Register" as UC1
     usecase "Login" as UC2
-    usecase "Create cards" as UC3
-    usecase "View cards" as UC4
-    usecase "Share cards" as UC5
+    usecase "Create decks" as UC3
+    usecase "Create cards" as UC4
+    usecase "View Decks" as UC5
+    usecase "View cards" as UC6
+    usecase "Share decks" as UC7
+    usecase "Practise" as UC8
+    usecase "Mark card difficulty" as UC9
+    Usecase "Remove access to decks" as UC10
+    Usecase "Mark decks as public" as UC11
+    rectangle Miss-Use {
+        usecase "Access private decks" as MUC1
+        Usecase "View private user information" as MUC2
+        ta -- (Miss-Use)
+    }
+    usecase "Authorization" as MG1
 }
-
-
-
-/'this feels a bit wrong'/ 
-UC3 ..> UC2 : include
-UC4 ..> UC2 : include
-UC5 ..> UC2 : include
-UC5 .> UC4 : include
 
 nu -- UC1
 eu -- UC2
 eu -- UC3
-eu -- UC4
 eu -- UC5
+eu -- UC7
+eu -- UC11
+UC3 -- UC4
+UC5 -- UC6
+UC6 -- UC8
+UC8 -- UC9
+UC7 -- UC10
+UC11 -- UC10
 
+MUC1 <.. MG1 : Mitigate
+MUC2 <.. MG1 : Mitigate
+UC2 <... MUC2 : Threaten
+UC5 <... MUC1 : Threaten
 @enduml
-/'
-How do we show that login is a prerequisite for everything?
-
-Is creating cards a prerequisite to be able to view cards?
-'/
-
-
