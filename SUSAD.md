@@ -1,6 +1,15 @@
 ```mermaid
 ---
-title: Grades
+config:
+  theme: base
+  themeVariables:
+    radar:
+      axisColor: black
+      graticuleColor: blue
+      graticuleOpacity: 0.5
+      legendFontSize: 80
+      axisLabelFontSize: 22
+      axisLabelFactor: 1.4
 ---
 radar-beta
     graticule polygon
@@ -8,5 +17,5 @@ radar-beta
     min 0
     ticks 3
 
-    axis a["Social/Idevidual"], b["Indevidual/Technical"], c["Technical/Economic"], d["Economic/Enviormental"], e["Enviormental/Social"]
+    axis a[""], b[""], c[""], d[""], e[""]
 ```
