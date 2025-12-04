@@ -23,6 +23,16 @@ class Deck {
 class Card {
     -string id
 }
+class Progress {
+    -string owner
+    -int easeFactor
+    -float interval
+    -Time due
+    -int reps
+    -int lapses
+    -Time lastReviewed
+}
+
 class FrontBackCard {
     -string front
     -string back
@@ -46,9 +56,11 @@ class Option {
 User "1" --> "0..*" Deck : owns
 Deck "0..*" --> "0..*" User : shared_with
 Deck "1" --> "0..*" Card : contains
+Card "1" --> "0..*" Progress : has
 Card <|-- FrontBackCard
 Card <|-- FillBlanksCard
 Card <|-- MultipleChoiceCard
 Card <|-- OrderedCard
 MultipleChoiceCard --> "0..*" Option
+
 ```
