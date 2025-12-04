@@ -1,6 +1,9 @@
 ```mermaid
 flowchart TB
-    A(["HTTP forespørsel"]) --> B{"Handler lag"}
+    A(["HTTP forespørsel"]) --> N["Autorisering"]
+
+    N <--> O["Firebase Auth"]
+    N --> P["Rate Limiting"] --> B{"Handler lag"}
 
     B --> C{"Kortstokk Service"}
     B --> D{"Bruker Service"}
@@ -10,7 +13,7 @@ flowchart TB
     C --> I["Redis"]
 
     E --> F["Repository Implementasjon"]
-    F --> G["Firebase"]
+    F --> G["Firestore"]
 
     H --> I
     H --> J["Kort Repository"]
@@ -21,4 +24,6 @@ flowchart TB
     D --> L["Bruker Repository"]
     L --> M["Repository Implementasjon"]
     M --> G
+
+
 ```
